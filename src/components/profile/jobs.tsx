@@ -35,7 +35,6 @@ const jobs = [
     startDate: "Septiembre 2026",
     endDate: "Actualidad",
     description: [
-      "Desarrollo de la plataforma web mmg-import.com.",
       "Implementé un sistema de gestión de clientes, con funcionalidades de registro, edición y eliminación de datos.",
       "Desarrollé la automatización de procesos de registro de productos, reduciendo considerablemente el tiempo de registro de cada producto de 15 minutos a 2 minutos aproximadamente."
     ]

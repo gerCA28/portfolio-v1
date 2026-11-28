@@ -1,12 +1,16 @@
 import About from "./about.tsx";
 import Experience from "./experience.tsx";
 import Projects from "./projects.tsx";
+import Navbar from "./navbar.tsx";
 
 export default function Profile() {
   return (
+  
+   <div className="flex flex-col items-center">
+    <Navbar />
     <div className="flex flex-col p-8">
       {/* Brief introduction of myself */}
-      <div className='mt-40 md:mt-56 flex flex-col md:flex-row items-center justify-center gap-8 p-4'>
+      <div id="inicio" className='scroll-mt-24 mt-40 md:mt-56 flex flex-col md:flex-row items-center justify-center gap-8 p-4'>
         <div className='h-56 w-56 rounded-full overflow-hidden'>
           <img src="/public/perfil-reposo-papel.png" alt="profile-image" />
         </div>
@@ -20,13 +24,20 @@ export default function Profile() {
         </section>
       </div>
       {/* about me section */}
-      <About />
+      <section id="sobre-mi" className="scroll-mt-24 flex flex-col">
+        <About />
+      </section>
      
       {/* Experience section */}
-      <Experience />
+      <section id="experiencia" className="scroll-mt-24 flex flex-col">
+        <Experience />
+      </section>
 
       {/* Projects section */}
-      <Projects />
+      <section id="proyectos" className="scroll-mt-24 flex flex-col">
+        <Projects />
+      </section>
     </div>
+   </div>
   )
 }
