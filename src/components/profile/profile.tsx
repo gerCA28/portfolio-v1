@@ -12,7 +12,7 @@ export default function Profile() {
       {/* Brief introduction of myself */}
       <div id="inicio" className='scroll-mt-24 mt-40 md:mt-56 flex flex-col md:flex-row items-center justify-center gap-8 p-4'>
         <div className='h-56 w-56 rounded-full overflow-hidden'>
-          <img src="/public/perfil-reposo-papel.png" alt="profile-image" />
+          <img src="/perfil-reposo-papel.png" alt="profile-image" />
         </div>
         <section className='flex flex-col gap-4'> 
           <p className='md:text-left text-4xl font-bold'>
