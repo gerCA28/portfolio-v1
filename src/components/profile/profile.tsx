@@ -16,7 +16,7 @@ export default function Profile() {
             Hola, soy <span className='text-white'>Gerson.</span>
           </p>
         <div className='h-56 w-56 rounded-full overflow-hidden'>
-          <img src="/public/perfil-reposo-papel.png" alt="profile-image" />
+          <img src="/perfil-reposo-papel.png" alt="profile-image" />
         </div>
           <p className='text-sm flex flex-col max-w-96 md:text-left'>
             Soy desarrollador de software en Peru y me gusta pensar en soluciones creativas para resolver problemas.
