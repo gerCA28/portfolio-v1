@@ -1,4 +1,14 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa"
+import { FaFlickr, FaGithub, FaLinkedin } from "react-icons/fa"
+import { MenuIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -18,6 +28,7 @@ const socials = [
   { href: "https://github.com/gerCA28", label: "GitHub", Icon: FaGithub },
   // TODO: reemplazar con tu URL real de LinkedIn
   { href: "https://www.linkedin.com/in/elias-gerson-choque-acero-9a6006229", label: "LinkedIn", Icon: FaLinkedin },
+  { href: "https://www.flickr.com/people/gersonchoque/", label: "Flickr", Icon: FaFlickr },
 ]
 
 const linkStyle = navigationMenuTriggerStyle({
@@ -33,7 +44,7 @@ export default function Navbar() {
           <a href="#inicio" className="text-base font-semibold">
             Gerson Choque
           </a>
-          <NavigationMenuList>
+          <NavigationMenuList className="hidden md:flex">
             {sections.map(({ href, label }) => (
               <NavigationMenuItem key={href}>
                 <NavigationMenuLink className={linkStyle} render={<a href={href}>{label}</a>} />
@@ -42,7 +53,7 @@ export default function Navbar() {
           </NavigationMenuList>
         </div>
 
-        <NavigationMenuList className={"justify-end"}>
+        <NavigationMenuList className="hidden md:flex justify-end">
           {socials.map(({ href, label, Icon }) => (
             <NavigationMenuItem key={href}>
               <NavigationMenuLink
@@ -56,6 +67,46 @@ export default function Navbar() {
             </NavigationMenuItem>
           ))}
         </NavigationMenuList>
+
+        {/* Menú móvil */}
+        <Sheet>
+          <SheetTrigger
+            render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menú" />}
+          >
+            <MenuIcon className="size-5" />
+          </SheetTrigger>
+          <SheetContent side="right" className="w-64">
+            <SheetHeader>
+              <SheetTitle>Gerson Choque</SheetTitle>
+            </SheetHeader>
+            <nav className="flex flex-col px-4">
+              {sections.map(({ href, label }) => (
+                <SheetClose
+                  key={href}
+                  render={<a href={href} />}
+                  className="border-b py-3 text-sm hover:text-emerald-400"
+                >
+                  {label}
+                </SheetClose>
+              ))}
+            </nav>
+            <div className="mt-auto flex gap-4 p-4">
+              {socials.map(({ href, label, Icon }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="hover:text-emerald-400"
+                >
+                  <Icon className="size-5" />
+                </a>
+              ))}
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </NavigationMenu>
   )
