@@ -6,6 +6,7 @@ import {
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel"
+import { useMediaQuery } from "@/hooks/use-media-query"
 
 export function ProjectsCarousel({ projects }: { projects: Project[] }) {
   const [api, setApi] = useState<CarouselApi>()
@@ -35,12 +36,12 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
         {projects.map((project, index) => (
           <CarouselItem
             key={project.title}
-            // 70% del ancho: la activa se ve completa y la siguiente asoma
-            className="basis-[70%] pl-4"
+            // Móvil 88% / escritorio 70%: la activa se ve completa y la siguiente asoma
+            className="basis-[88%] pl-4 md:basis-[70%]"
           >
             <div
               onClick={() => api?.scrollTo(index)}
-              className={`h-80 cursor-pointer transition-all duration-500 ${
+              className={`h-[30rem] md:h-80 cursor-pointer transition-all duration-500 ${
                 index === current
                   ? "scale-100 opacity-100 blur-0"
                   : "scale-95 opacity-40 blur-[2px]"
@@ -156,7 +157,7 @@ const Terminal = ({ lines }: { lines: TerminalLine[] }) => (
       {lines.map((line, i) => {
         const { prefix, className } = terminalLineStyles[line.kind ?? "info"];
         return (
-          <p key={i} className={`flex gap-2 whitespace-pre-wrap break-words ${className}`}>
+          <p key={i} className={`flex gap-2 whitespace-pre-wrap wrap-break-word ${className}`}>
             <span className="shrink-0 text-neutral-500">{prefix}</span>
             <span className="min-w-0">{line.text}</span>
           </p>
@@ -169,44 +170,68 @@ const Terminal = ({ lines }: { lines: TerminalLine[] }) => (
 
 // Contenedor que agrega el botón de GitHub fuera del enlace de la tarjeta (no se pueden anidar <a>)
 const ProjectCard = ({ project }: { project: Project }) => (
-  <div className={`relative h-full ${sizeClasses[project.size ?? "normal"]}`}>
+  <div className={`relative h-full w-full ${sizeClasses[project.size ?? "normal"]}`}>
     <ProjectCardBody project={project} />
     {project.githubUrl && <GithubLink href={project.githubUrl} />}
   </div>
 );
 
 const ProjectCardBody = ({ project }: { project: Project }) => {
-  const Wrapper = project.url ? "a" : "div";
-
+  const isMobile = useMediaQuery("(max-width: 768px)");
   // Con imagen (mockups) o terminal: texto a la izquierda y visual a la derecha
   if (project.image || project.terminal) {
     return (
-      <Wrapper
-        {...(project.url ? { href: project.url, target: "_blank", rel: "noreferrer" } : {})}
-        className={`group relative grid h-full grid-cols-[2fr_3fr] overflow-hidden rounded-2xl border border-neutral-800 bg-linear-to-br from-emerald-900/40 via-neutral-900 to-neutral-950`}
-      >
-        <div className="flex min-w-0 flex-col justify-center gap-3 p-5 text-left">
-          <h3 className="text-xl font-bold text-white">{project.title}</h3>
-          <p className="text-sm text-neutral-300 line-clamp-5">{project.description}</p>
-          <Tags tags={project.tags} />
-        </div>
-        <div className="flex min-h-0 items-center justify-center p-3">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              className="h-full w-full object-contain object-center drop-shadow-2xl"
-            />
-          ) : (
-            project.terminal && <Terminal lines={project.terminal} />
-          )}
-        </div>
-      </Wrapper>
+       isMobile?
+          (
+            <div
+              className={`flex flex-col md:flex-row relative h-full overflow-hidden rounded-2xl border border-neutral-800 bg-linear-to-br from-emerald-900/40 via-neutral-900 to-neutral-950`}
+            >
+              <div className="flex flex-2 items-center justify-center p-3">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-contain object-center drop-shadow-2xl"
+                  />
+                ) : (
+                  project.terminal && <Terminal lines={project.terminal} />
+                )}
+              </div>
+              <div className="flex flex-2 min-w-0 flex-col justify-center gap-3 p-5 text-left">
+                <h3 className="text-xl font-bold text-white">{project.title}</h3>
+                <p className="text-sm text-neutral-300 line-clamp-5">{project.description}</p>
+                <Tags tags={project.tags} />
+              </div>
+              
+            </div>
+          ):
+          (
+            <div
+              className={`flex flex-col md:flex-row group relative h-full overflow-hidden rounded-2xl border border-neutral-800 bg-linear-to-br from-emerald-900/40 via-neutral-900 to-neutral-950`}
+            >
+              <div className="flex flex-2 min-w-0 flex-col justify-center gap-3 p-5 text-left">
+                <h3 className="text-xl font-bold text-white">{project.title}</h3>
+                <p className="text-sm text-neutral-300 line-clamp-5">{project.description}</p>
+                <Tags tags={project.tags} />
+              </div>
+              <div className="flex flex-2 min-h-0 items-center justify-center p-3">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-contain object-center drop-shadow-2xl"
+                  />
+                ) : (
+                  project.terminal && <Terminal lines={project.terminal} />
+                )}
+              </div>
+            </div>
+          )
     );
   }
 
   return (
-    <Wrapper
+    <div
       {...(project.url ? { href: project.url, target: "_blank", rel: "noreferrer" } : {})}
       className={`group relative h-full overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900`}
     >
@@ -232,14 +257,14 @@ const ProjectCardBody = ({ project }: { project: Project }) => {
         </p>
         <Tags tags={project.tags} />
       </div>
-    </Wrapper>
+    </div>
   );
 };
 
 const Projects = () => {
   return (
-    <div className="mt-16 flex w-full max-w-4xl flex-col gap-8 self-center">
-      <div className="mt-16 flex flex-row items-center justify-center gap-8">
+    <div className="flex w-full max-w-4xl flex-col gap-8 self-center">
+      <div className="flex flex-row items-center justify-center gap-8">
         <hr className="hidden w-60 max-w-2xl md:block" />
         <p className="whitespace-nowrap text-2xl font-bold">&lt; Proyectos /&gt;</p>
         <hr className="hidden w-60 max-w-2xl md:block" />

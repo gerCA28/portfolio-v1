@@ -23,8 +23,8 @@ const Tecnologies = () => {
 
 const about = () => {
     return(
-      <div className='flex flex-col gap-4 mt-28 md:mt-40 max-w-2xl self-center'>
-        <div className='flex flex-row justify-center items-center gap-8 mt-16'>
+      <div className='flex flex-col gap-4 max-w-2xl self-center'>
+        <div className='flex flex-row justify-center items-center gap-8'>
           <hr className='hidden md:block max-w-2xl w-60'/>
           <p className='text-2xl font-bold whitespace-nowrap'>&lt; Sobre mí /&gt;</p>
           <hr className='hidden md:block max-w-2xl w-60'/>
